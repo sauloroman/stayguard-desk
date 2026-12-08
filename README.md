@@ -21,7 +21,7 @@ Aplicación web *full-stack* de gestión de reservas hoteleras (*PMS ligero*) qu
 ## Estructura del repositorio
 
 ```text
-proyecto-final/
+stayguard-desk/
 ├── backend/
 │   ├── artifacts/              # Preprocesador y modelos entrenados (.joblib) + evaluation_report.json
 │   ├── docs/
@@ -52,16 +52,10 @@ proyecto-final/
 │   └── package.json
 ├── data/
 │   ├── raw/                    # Dataset original descargado (hotel_bookings.csv)
-│   └── processed/              # Dataset limpio y particiones train / val / test
-├── docs/
-│   ├── figures/                # Gráficas de EDA y evaluación en test (.png)
+│   ├── processed/              # Dataset limpio y particiones train / val / test
 │   ├── data-source.md          # Procedencia, DOI y licencia CC BY 4.0
 │   ├── data-dictionary.md      # Diccionario completo de variables y columnas excluidas
-│   ├── eda-summary.json
-│   ├── cleaning-summary.json
-│   ├── split-summary.json
-│   ├── validation-comparison.json
-│   └── test-evaluation.json
+│   └── lote_reservas_demo.csv  # Lote CSV de ejemplo para importación en recepción
 └── README.md
 ```
 
@@ -179,8 +173,8 @@ Abre en tu navegador **`http://localhost:5173`** (redirige automáticamente a `/
 
 ## 5. Dataset, metodología y resultados experimentales
 
-* **Fuente real:** *Hotel Booking Demand* (Nuno António, Ana de Almeida, Luís Nunes, *Data in Brief*, 2019 · DOI [`10.1016/j.dib.2018.11.126`](https://doi.org/10.1016/j.dib.2018.11.126)) bajo licencia **CC BY 4.0**. Ver [docs/data-source.md](docs/data-source.md).
-* **Limpieza y prevención de fuga (*data leakage*):** de `119,390` registros se excluyeron `reservation_status`, `reservation_status_date`, `assigned_room_type` (fuga post-reserva), `country` (mitigación de sesgo por nacionalidad), `arrival_date_year` (generalización temporal) y se reemplazaron `agent`/`company` por banderas binarias. Tras quitar registros inválidos y `35,051` duplicados exactos, quedaron **`83,512` filas** y **`29` variables** (`68` tras One-Hot Encoding). Ver [docs/data-dictionary.md](docs/data-dictionary.md).
+* **Fuente real:** *Hotel Booking Demand* (Nuno António, Ana de Almeida, Luís Nunes, *Data in Brief*, 2019 · DOI [`10.1016/j.dib.2018.11.126`](https://doi.org/10.1016/j.dib.2018.11.126)) bajo licencia **CC BY 4.0**. Ver [data/data-source.md](data/data-source.md).
+* **Limpieza y prevención de fuga (*data leakage*):** de `119,390` registros se excluyeron `reservation_status`, `reservation_status_date`, `assigned_room_type` (fuga post-reserva), `country` (mitigación de sesgo por nacionalidad), `arrival_date_year` (generalización temporal) y se reemplazaron `agent`/`company` por banderas binarias. Tras quitar registros inválidos y `35,051` duplicados exactos, quedaron **`83,512` filas** y **`29` variables** (`68` tras One-Hot Encoding). Ver [data/data-dictionary.md](data/data-dictionary.md).
 * **Partición estratificada (`random_state=42`):** `train` (`58,458`), `val` (`12,527`) y `test` (`12,527`, sin tocar durante el ajuste).
 
 ### Resultados oficiales en `test` (`12,527` reservas nunca vistas)
