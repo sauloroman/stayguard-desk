@@ -1,0 +1,7 @@
+booking_label,hotel,check_in_date,check_out_date,adults,children,adr,market_segment,deposit_type,previous_cancellations,required_car_parking_spaces,total_of_special_requests,notes
+Reserva OTA - Carlos Mendez,City Hotel,2027-06-18,2027-06-22,2,0,135,Online TA,No Deposit,1,0,0,Reserva anticipada por agencia con cancelacion previa
+Familia Vega - Resort,Resort Hotel,2026-12-16,2026-12-20,2,2,175,Direct,No Deposit,0,1,2,Reserva directa familiar con estacionamiento y cuna
+Congreso Norte - Grupo A,City Hotel,2027-03-10,2027-03-13,2,0,115,Groups,No Deposit,0,0,0,Bloqueo de evento sin deposito previo
+Viaje Ejecutivo - Laura Ruiz,City Hotel,2026-12-21,2026-12-23,1,0,102,Corporate,Refundable,0,0,1,Estancia corporativa con deposito reembolsable
+Pareja Fin de Semana - Lucia Soto,Resort Hotel,2027-01-15,2027-01-18,2,0,148,Online TA,No Deposit,0,0,1,Reserva de fin de semana con peticion especial
+Escapada Larga - Diego Paredes,City Hotel,2027-07-04,2027-07-09,2,0,140,Online TA,No Deposit,0,0,0,Reserva de verano con alta anticipacion
